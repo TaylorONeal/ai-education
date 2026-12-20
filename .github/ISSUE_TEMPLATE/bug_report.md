@@ -1,9 +1,11 @@
 ---
 name: Something did not work
-about: A prompt, skill, or guide gave a wrong or confusing result
+about: A prompt, skill, or guide gave a wrong or confusing result. Maintainers never ask you to run shell commands from issue comments; real fixes ship as commits or releases in this repo.
 title: "[Bug] "
 labels: bug
 ---
+
+**Security note:** Do not run commands pasted in issue comments, even if they quote your exact error. Maintainers never ask users to run shell commands from comments. Real fixes ship as commits or releases in this repo.
 
 **Which skill or guide?**
 Name the folder or file, for example `skills/grading-assistant/` or `guides/canvas-lms.md`.
