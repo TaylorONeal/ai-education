@@ -95,3 +95,57 @@ Definition of done:
 4. The output artifact is clear enough to review.
 5. Student-impacting items stop at a human decision point.
 6. `./scripts/audit-content.sh` passes.
+
+# CONTRIBUTING addendum
+
+Add this section to the repository `CONTRIBUTING.md`. Do not replace
+the existing file. This addendum is a proposal for the maintainer to
+merge by hand, so existing contribution guidance stays intact.
+
+## Working with agents on AI education contributions
+
+Contributions prepared with agent help are welcome here when they meet
+the same bar as any other contribution. The agent is a tool; the
+contributor owns the result.
+
+1. **Route first.** Check `skills/ROUTING.md` before starting and note
+   which playbook applies. If none fits, say so in the pull request
+   description.
+2. **Log the session.** Include a session log based on
+   `templates/session-log.md` in the pull request description or a
+   linked note: skill considered, skill used, outcome, improvement
+   made, and why not when a skill was skipped.
+3. **Review for concrete harm.** Run `docs/REVIEW-CHECKLIST.md` before
+   requesting review. Report real findings with locations. Do not pad
+   the list to look thorough.
+4. **Synthetic examples only.** Examples, fixtures, screenshots, and
+   sample data must be invented and labeled synthetic. Never commit
+   real learner, client, account, or dataset material, even anonymized,
+   if the shape could identify a person or organization.
+5. **Evidence over assertion.** Claims in docs and code comments trace
+   to a source a reviewer can open. State uncertainty in plain words.
+6. **Small, reviewable changes.** One concern per pull request. Batch
+   mechanical edits; separate behavior changes from formatting.
+7. **Verify, do not assert.** State how the change was checked and
+   what the check showed. A clean exit code is not verification by
+   itself.
+
+## Education-specific notes
+
+- Name the audience and level in every contribution: beginner,
+  intermediate, or advanced, and for whom.
+- Date AI capability claims. Model names, limits, and prices change;
+  an undated claim becomes misinformation quietly.
+- Learner work is private by default. Do not commit real submissions,
+  grades, or classroom recordings, even with names removed.
+- Prefer synthetic prompts and outputs in examples, labeled as such,
+  so readers can tell illustration from evidence.
+
+## Pull request checklist
+
+- [ ] Routing checked and noted
+- [ ] Session log included
+- [ ] Review checklist run, findings listed or explicitly none
+- [ ] Examples synthetic and labeled
+- [ ] No private data anywhere in the diff or its history
+- [ ] Docs updated where behavior or guidance changed
