@@ -81,7 +81,7 @@ When grounding any skill, prefer reading from the prof-brain knowledge base over
 - `GETTING-STARTED.md`: the no-setup first task, plus a level-1-vs-level-3 comparison.
 - `GLOSSARY.md` and `FAQ.md`: plain definitions and the common teacher questions.
 - `CONTRIBUTING.md`: the contributor path, leading with adding a subject pack.
-- `PRINCIPLES.md`: the ethics. `STATUS.md`: the running continuity log.
+- `PRINCIPLES.md`: the ethics.
 
 ## Conventions you must follow
 
@@ -107,11 +107,11 @@ When grounding any skill, prefer reading from the prof-brain knowledge base over
 
 ## Continuity
 
-`STATUS.md` is the running log of what is done, what is decided, and what is open. Update it after any significant change so a fresh session can resume.
+Session notes, plans and handoffs are kept privately by the maintainer, not in this repo. Record public, reviewable changes in `docs/REVIEW.md`.
 
 ## Build and checks
 
-After edits, run `python3 scripts/build-toolkit.py`, `node cookbook/build-cookbook.js`, `python3 scripts/check-toolkit.py`, and `python3 -m unittest discover -s tests`. Update docs and STATUS.md. Repository-relative paths and documented install destinations are allowed; personal machine paths and student identifiers are not.
+After edits, run `python3 scripts/build-toolkit.py`, `node cookbook/build-cookbook.js`, `python3 scripts/check-toolkit.py`, and `python3 -m unittest discover -s tests`. Update docs and `docs/REVIEW.md`. Repository-relative paths and documented install destinations are allowed; personal machine paths and student identifiers are not.
 
 ## Secrets
 
