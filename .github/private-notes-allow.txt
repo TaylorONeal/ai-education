@@ -1,0 +1,2 @@
+# Files that look like working notes but are public on purpose. One path or glob per line.
+templates/session-log.md
