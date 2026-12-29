@@ -71,7 +71,7 @@ python3 -m unittest discover -s tests
 
 Install cookbook dependencies with `npm ci --prefix cookbook` when they are missing. The build creates portable ZIP and `.skill` downloads and the website catalog. Checks cover structure, voice, local links, prompt parity, package contents, and cookbook text. Inspect scan results for sensitive information; automated scans cannot prove absence of PII.
 
-Update [the index](docs/INDEX.md), [review log](docs/REVIEW.md), and [status](STATUS.md) for significant changes. See [web development](web/README.md) for local preview and static hosting.
+Update [the index](docs/INDEX.md), and [review log](docs/REVIEW.md) for significant changes. See [web development](web/README.md) for local preview and static hosting.
 
 Use double-quoted JSON-compatible strings for YAML descriptions in SKILL.md. This keeps colons valid and lets the dependency-free catalog builder read metadata consistently.
 
