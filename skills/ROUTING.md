@@ -10,7 +10,7 @@ All examples in this document are synthetic.
 ## How routing works
 
 1. **Name the task type** in one short phrase before starting.
-2. **Consider candidate skills.** Check the table below before reaching
+2. **Consider candidate skills.** Read the candidate skill's `SKILL.md`, which is the whole skill; its folder `README.md` is only a short description. Check the table below before reaching
    for a general-purpose approach. Considering a skill and rejecting it
    with a reason is a valid routing outcome.
 3. **Pick the most specific fit.** A narrow playbook for the exact task

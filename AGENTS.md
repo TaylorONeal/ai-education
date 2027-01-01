@@ -33,14 +33,14 @@ Reduce ingestion friction: if their LMS is connected, pull their materials direc
 | prof-brain | Ingesting all course materials into one organized knowledge base the other skills read from | `skills/prof-brain/` |
 | canvas-lms | Operating Canvas reliably from an agent: auth, styled content, grade entry, quiz edits | `skills/canvas-lms/` |
 
-Each skill folder has a `SKILL.md` (the prompt and short how-to, usable immediately) and a `README.md` (the in-depth method, examples, lessons learned). Some carry extra files (grading-assistant ships a spreadsheet template, quiz-builder ships domain packs, canvas-page-generator ships a brand-guidelines template).
+Each skill folder has a `SKILL.md` (the whole skill: the problem, what you need, the method, the prompt, worked examples, what to check, and the guardrail, complete and usable on its own) and a `README.md` (a short description: what the skill does, when to reach for it, and what else is in the folder, pointing back to `SKILL.md`). The README is not a second copy of the skill; if you find yourself restating the prompt, the checklist, or the guardrail there, cut it. Some folders carry extra files (grading-assistant ships a spreadsheet template, quiz-builder ships domain packs, canvas-page-generator ships a brand-guidelines template).
 
 ## Skill file roles
 
-The repo has two audiences: teachers browsing the project and agents running installed skills. Keep the file roles separate without flattening the detail in the skills.
+The repo has two audiences: teachers browsing the project and agents running installed skills. Both read the same skill; do not split the method across two files.
 
-- `SKILL.md` is the agent runbook and prompt source. It keeps the teaching-specific operating knowledge: what to gather, what can be pulled from tools, the prompt, checks, guardrail, automation notes, and the traps a generic prompt would miss.
-- `README.md` is the human field guide. It explains the method, examples, edge cases, and how a teacher, professor, or TA should adapt the skill.
+- `SKILL.md` is the whole skill and the prompt source. It keeps the teaching-specific operating knowledge: what to gather, what can be pulled from tools, the method, examples, edge cases, how a teacher, professor, or TA should adapt it, the prompt, checks, guardrail, automation notes, and the traps a generic prompt would miss.
+- `README.md` is a short description only: what the skill does, when to reach for it, and what else is in the folder, pointing back to `SKILL.md`. It never restates the prompt, the checklist, or the guardrail.
 - `examples/` is optional and should be used for concrete synthetic artifacts an agent can imitate. Use placeholders only.
 - `_shared/` holds reusable review language, PII checks, LMS handoff patterns, output artifact patterns, and TA workflow patterns.
 - `_template/` is the starting point for a new skill. Copy it, then add the real domain detail for the task.
@@ -92,7 +92,7 @@ When grounding any skill, prefer reading from the prof-brain knowledge base over
 
 ## Adding or changing a skill
 
-1. Create `skills/<name>/SKILL.md` with the full section structure, and a `README.md` deep dive.
+1. Create `skills/<name>/SKILL.md` with the full section structure, complete on its own, and a short `README.md` that describes the skill and points back to it. Do not duplicate the prompt, the checklist, or the guardrail in the README.
 2. Keep it LMS-agnostic; put platform specifics in a guide and link to it.
 3. If it is a copy-paste teaching or authoring skill, add it to the `ORDER` array in `cookbook/build-cookbook.js`. Operational skills stay out of the cookbook.
 4. Regenerate the cookbook: `npm ci --prefix cookbook`, then `node cookbook/build-cookbook.js`.
@@ -103,7 +103,7 @@ When grounding any skill, prefer reading from the prof-brain knowledge base over
 1. PII scan: no real name, course code, institution reference, or path in any skill, guide, the cookbook, or the article.
 2. Voice sweep: zero em dashes; none of the banned words except where a prompt deliberately lists them as words to cut.
 3. Cookbook integrity: prompts in the docx match the skills word for word (the docx is generated, not hand-edited).
-4. Structure: every skill has its sections, including the guardrail.
+4. Structure: every skill has its sections, including the guardrail, and its `README.md` stays a short description rather than a second copy of the skill.
 
 ## Continuity
 

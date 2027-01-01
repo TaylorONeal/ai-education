@@ -7,7 +7,7 @@ description: Describe when an agent should use this skill, the artifact it creat
 
 ## The problem
 
-Name the teaching or course-operations situation in one concrete paragraph. Keep the skill file as the agent runbook, not the human field guide.
+Name the teaching or course-operations situation in one concrete paragraph, in teacher terms. This file is the whole skill: the agent runbook, the prompt source, and the method, examples, and edge cases a teacher, professor, or TA needs to adapt it. The folder `README.md` stays a short description that points back here; do not move method detail into it.
 
 Do not use this skill to send messages to students, post grades, publish pages, or make official decisions without a human approval step.
 
@@ -39,6 +39,20 @@ Name the concrete artifact: table, report, draft, HTML page, spreadsheet, CSV, o
 > Produce: [EXPECTED ARTIFACT].
 >
 > Put uncertain, missing-evidence, or student-impacting items in a review queue. End with what I must check before trusting the output. Stop before anything reaches students, a gradebook, an LMS page, or an official record.
+
+## Worked example
+
+Use synthetic details only. Keep the example specific enough to be useful, but never include real student, school, course, section, quiz, assignment, URL, or file-path details. Show the input, what the skill produced, and the call the teacher still had to make.
+
+## Adapting it
+
+- High school: simpler inputs, parent-safe language, privacy concerns, and admin-visible records.
+- University: sections, TAs, larger rosters, archive use, calibration, and student challenges.
+- TA workflow: name what the agent drafts, what the TA reviews, what the instructor decides, and what record is kept.
+
+## What good output looks like
+
+Describe the table, draft, page, report, or queue the teacher should receive, and the review queue that comes with it.
 
 ## What to check before trusting it
 
