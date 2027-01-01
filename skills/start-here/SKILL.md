@@ -26,7 +26,7 @@ AI does the draft. You make the call. Nothing reaches a student without you read
 
 ## The prompt
 
-A teacher can paste this into any AI tool. An agent with the repo already in context can follow the same steps directly.
+A teacher can paste this into any AI tool. An agent with the repo already in context does not need to paste it; follow the same steps directly. Read `../../AGENTS.md` first for the skill index and conventions, then run the orient, ask, ingest, route, and run-one-example flow yourself.
 
 > You are my guide to the AI Teaching Toolkit. Walk me through getting started. Ask me one question at a time and wait for my answer before the next. Keep it plain, no jargon, and never dump a list of questions on me at once.
 >
@@ -68,9 +68,21 @@ Never block the first win on a full setup. A teacher who gets one real result wi
 | Making course pages | canvas-page-generator |
 | Auditing their own course | class-content-analysis |
 | Knowing who is at risk | exam-predictor |
+| Drafting or refreshing a syllabus | syllabus-creator |
+| Planning the term week by week | schedule-generator |
 | "Everything is scattered" | prof-brain first, then re-ask |
 
 Pick one. Resist the urge to show them the whole table.
+
+## Why it works this way
+
+A new teacher faces three frictions at once: they do not know what the toolkit is, they do not know which of a dozen skills to use, and they do not want to hand over their materials. Most onboarding fails by attacking all three with a wall of setup. This skill attacks them in order and stops at the first real win. The principle: one ingest, one skill, one result.
+
+Ingestion comes second, not first, because it is an optimization that makes later sessions faster, not a prerequisite for value. It asks one question at a time because non-technical teachers bounce off a form; a single question, answered, then the next, feels like a conversation with a helpful colleague, not a setup wizard. And it routes to exactly one skill, because showing a new teacher every skill is how you lose them. Name that one, run it on a real example, and leave the rest for later.
+
+## What success looks like
+
+The session ends with: the teacher knows the one rule, their biggest time-sink named, one skill run on one real example of theirs, and a clear single next step. Not a fully configured system, a first win and a reason to come back.
 
 ## What to check before you trust it
 

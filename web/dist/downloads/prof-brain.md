@@ -81,7 +81,48 @@ The substance of the note in your own words. Link related notes with [[Open Rate
 
 ## Organizing sources and planning the term
 
-Offer an optional source inbox organized by term and content type. Copy or reference sources; never move or rename originals without a request. Keep an intake log and restricted answer keys separate. After ingestion, analyze the syllabus for missing policies, conflicting dates, assessment weights, and alignment gaps. Use syllabus-creator to draft revisions and schedule-generator to map topics and assessments onto actual meeting dates.
+Offer an optional source inbox organized by term and content type. Copy or reference sources; never move or rename originals without a request. This is optional, but useful when the materials are scattered across Canvas, another LMS, Drive, and old local folders. The rule is copy first, do not move or delete originals unless the teacher explicitly asks.
+
+```
+[COURSE]-source-inbox/
+  2026-spring/
+    syllabus/
+    readings/
+    assignments/
+    exams/
+    slides/
+    lms-pages/
+  2025-fall/
+    ...
+  _intake-log.csv
+```
+
+The intake log should include `source`, `term`, `type`, `title`, `status`, `destination`, and `notes`. Use it as the audit trail: what the agent copied, exported, skipped as a duplicate, could not access, or could not read cleanly. Keep restricted answer keys separate.
+
+After ingestion, analyze the syllabus for missing policies, conflicting dates, assessment weights, and alignment gaps. A syllabus should produce both a note and an analysis. The note captures what the syllabus says. The analysis catches what a teacher needs to fix before the next term: vague policies, date conflicts, grading math issues, missing workload expectations, objectives that never appear in assignments, assignments with no objective, and schedule pressure points. Write the analysis to `syllabus/syllabus-analysis.md`, with a short section called `Recommended next steps` that names whether to run syllabus-creator, schedule-generator, class-content-analysis, exam-rebalance, or quiz-builder next. If the analysis needs current or upcoming semester dates and they are not in the sources, ask the user rather than guessing. Use syllabus-creator to draft revisions and schedule-generator to map topics and assessments onto actual meeting dates.
+
+## Ingesting each kind of source
+
+Each source type wants a slightly different treatment:
+
+- Local folders: read each document, summarize to a note, keep the file path in `source`. PDFs and Word docs get their text extracted; flag any that came through garbled.
+- Google Drive: pull each file's text through the Drive connector, same treatment. Keep the Drive link in `source` so the note traces back.
+- LMS reading-module pages: these are web pages, so render them through a browser surface (an AI browser extension or an agentic browser) rather than a raw fetch, because a reading page is usually client-rendered and a raw fetch returns a navigation shell instead of the content. Extract the actual content, preserve the LMS URL in `source`, and copy the page export or clean text into the optional source inbox when used. See `../../guides/canvas-lms.md` and `../../guides/automation.md`.
+- Syllabus: split it into atomic policy notes (grading, late work, attendance, schedule) rather than one giant note, so each policy can be linked and updated on its own.
+- Slides: summarize each deck to text, one note per deck or per topic, since slide bullets are not self-explanatory on their own.
+- Past exams: normalize into structured notes (one per exam, or one per question for finer granularity), which is exactly the format the exam-rebalance and exam-predictor skills want to read.
+
+## Finding related past courses
+
+When the agent has browser access to Canvas or another LMS, it should not stop at the current course shell. Ask it to find related past-semester shells the teacher can access, then organize source copies by term before writing notes.
+
+Recommended search order:
+
+1. Start from the current course URL or dashboard card. Record the visible course title, short name, term, teacher role, and LMS course URL.
+2. Open the all-courses or past-enrollments view and search for matching titles, abbreviations, department patterns, and reused course names.
+3. Include only shells the teacher can access and that are plausibly the same course or a predecessor. If unsure, mark `needs teacher review` in `_intake-log.csv` instead of ingesting it as fact.
+4. For each related shell, walk modules, pages, files, assignments, quizzes, rubrics, and exams. Include announcements only if they contain durable course policies or schedule context. Do not ingest student submissions, rosters, grades, or discussion posts into the brain.
+5. Export or copy originals into the optional source inbox by term and type, then create the Markdown notes from that organized source set.
 
 ## The memory philosophy
 
@@ -96,13 +137,13 @@ This is a file-based brain on purpose, not a black-box index. The design rules k
 ## Syncing to Notion or Obsidian (optional)
 
 - Obsidian: an Obsidian vault is just a folder of Markdown with `[[wikilinks]]`, which is exactly what this builds. Point Obsidian at the brain folder and it works natively, graph view and all. No conversion needed. Agent instruction: write the notes with wikilinks and tell the user to open the folder as a vault.
-- Notion: push each note as a page, preserving the folder tree as a page hierarchy, and turn INDEX.md into a database with the frontmatter fields as properties (type, term, tags). Agent instruction: use the Notion API or MCP connector to create a parent page per folder, a child page per note, and a database for the index; keep the on-disk Markdown as the source of truth and treat Notion as a published view, so you can always rebuild it.
+- Notion: push each note as a page, preserving the folder tree as a page hierarchy, and turn INDEX.md into a database with the frontmatter fields as properties (type, term, tags). Agent instruction: use the Notion API or MCP connector to create a parent page per folder, a child page per note, and a database for the index; keep the on-disk Markdown as the source of truth and treat Notion as a published view, so you can always rebuild it. On refresh, update the pages whose source note changed rather than duplicating them, matching on title or a stored note id.
 
 ## What to check before you trust it
 
 1. Verify extraction fidelity on a few notes, especially LMS pages and PDFs. A reading page that rendered as a navigation menu, or a PDF that came through garbled, makes a confidently wrong note. Check the flagged ones first.
 2. De-duplicate. If the same reading exists in two sources, you want one note, not two that will drift.
-3. Keep it current. Re-ingest a source when it changes. Treat the brain as living; an outdated policy note is a liability.
+3. Keep it current. Re-ingest a source when it changes, prune notes whose source is gone, and merge duplicates the moment you spot them. Treat the brain as living; an outdated policy note is a liability.
 
 ## The guardrail
 

@@ -72,7 +72,7 @@ The website is a static guide. It copies instructions and downloads files; it do
 
 ## Customize and maintain
 
-Skills are the source of truth. The website catalog, portable downloads, and [cookbook](cookbook/AI-Teaching-Cookbook.docx) are generated from them. Subject packs and scenario companies are optional examples; use your own field and objectives. See [contributing](CONTRIBUTING.md), [FAQ](FAQ.md), and [glossary](GLOSSARY.md).
+Skills are the source of truth. Each skill folder holds a `SKILL.md` with the whole skill (method, prompt, examples, checks, and guardrail) and a short `README.md` that describes it and points back. The website catalog, portable downloads, and [cookbook](cookbook/AI-Teaching-Cookbook.docx) are generated from them. Subject packs and scenario companies are optional examples; use your own field and objectives. See [contributing](CONTRIBUTING.md), [FAQ](FAQ.md), and [glossary](GLOSSARY.md).
 
 
 ---

@@ -1,43 +1,12 @@
-# Skill Name, in depth
+# Skill Name
 
-This README is the human field guide. The `SKILL.md` file is the agent runbook and prompt source.
+One or two sentences: what this skill does and the artifact it creates.
 
-## What this solves
+Use it when [the teaching or course-operations situation it fits].
 
-Explain the task in teacher terms and name the artifact the skill creates.
+## What's in this folder
 
-## Why this is hard
+- `SKILL.md`: the whole skill. The problem, what you need, the method, the prompt, a worked example, what to check, and the guardrail. Open this to run the skill.
+- [Name any extra files in the folder and what they are for, or delete this line.]
 
-Name the mistakes that happen without a prepared method.
-
-## The method
-
-Break the work into clear moves an agent can follow and a teacher can inspect.
-
-## Worked example
-
-Use synthetic details only. Keep the example specific enough to be useful, but never include real student, school, course, section, quiz, assignment, URL, or file-path details.
-
-## High-school adaptation
-
-Describe simpler inputs, parent-safe language, privacy concerns, and admin-visible records.
-
-## University adaptation
-
-Describe sections, TAs, larger rosters, archive use, calibration, and student challenges.
-
-## TA workflow
-
-Name what the agent drafts, what the TA reviews, what the instructor decides, and what record is kept.
-
-## Connected workflow
-
-Explain what an agent should pull before asking the teacher to paste material.
-
-## What good output looks like
-
-Describe the table, draft, page, report, or queue the teacher should receive.
-
-## Guardrail
-
-Restate the human decision point for this skill.
+[Optional: one line pointing to a related guide or skill, or delete this line.]

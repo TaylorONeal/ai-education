@@ -66,6 +66,18 @@ Add this to the prompt to get a report you can skim or hand back to the student:
 
 Open the HTML file in any browser. It makes the fabrications obvious at a glance, which is exactly what a student needs to see.
 
+## A useful audit row
+
+Record claim ID, exact quotation, source location, metric definition, recomputation, status (verified, incorrect, unverifiable), and the instructor's review decision. Count claims checked as well as claims omitted. An unavailable source is not an invented source.
+
+## Check the denominator
+
+A claim that 120 of 100 unique eligible people converted is inconsistent if each person can count only once. A 120% increase is possible. So is 1.2 conversion events per session when repeated events count. Confirm definitions, time windows, and units before labeling a percentage impossible. Negative counts may be invalid; negative net changes can be valid.
+
+## Safe reports
+
+Escape submission text in HTML and CSV outputs, label status in words, and keep identifiers private. Review every consequential finding against its source before sharing feedback. For a classroom demonstration, use an invented submission and data rather than a student's record. The tool never files a misconduct report, imposes a penalty, or messages a student.
+
 ## Formatting does not establish authorship
 
 Markup, typography, paragraph length, vocabulary, and paste artifacts do not identify an AI tool or establish misconduct. Editing tools and accessibility tools can produce the same features. Do not rank students by supposed AI fingerprints. Review factual claims and calculations regardless of how the prose was produced.

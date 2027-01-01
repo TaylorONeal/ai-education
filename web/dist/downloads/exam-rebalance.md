@@ -68,6 +68,8 @@ Instead of a vague "imagine some students," run a fixed cast of six personas. Ea
 
 This gives you possible wording and reasoning problems to inspect before the exam counts for anyone.
 
+A note on framing the personas respectfully: they are teaching tools, not caricatures. The non-major persona exists to check accessibility, not to model a student who "should" fail. The enthusiast persona models uneven attention without a clinical label. Keep them that way if you adapt or extend the cast.
+
 ## The two levers that fix most spreads
 
 When the simulation comes back lopsided, two changes do most of the work:
@@ -79,10 +81,27 @@ When the simulation comes back lopsided, two changes do most of the work:
 
 Persona walkthroughs are qualitative checks, not psychometric validation. Do not target a fixed score spread or infer effort from marks. Where available, use real item statistics and instructor-reviewed pilot responses to assess difficulty and discrimination. Without those, label difficulty as an estimate and explain the question features behind it.
 
+Watch for these specific failure patterns in the walkthroughs. They are qualitative flags to inspect, not score predictions:
+
+| Concern | What it looks like | What to do |
+|---|---|---|
+| Floor blocked by framing | The bare-minimum persona cannot start a bank at all | Check whether a bank is genuinely inaccessible (bad framing, not content) |
+| Floor too easy to fake | The bare-minimum persona can paraphrase through open response | Add applied scenarios and a specific, hard-to-fake requirement tied to the objective |
+| Ceiling too low | The rigorous student has no way to show depth | Check for unfair or ambiguous items and add room for applied reasoning |
+| Non-major cruising | The non-major persona finds only vocabulary recall | The exam may be vocabulary-heavy without applied filtering |
+| Enthusiast outshines the earnest major | Spiky engagement beats balanced study | Decide whether that is what you want the exam to reward |
+| Essay spread too tight | Little separation between floor and ceiling on open response | The rubric needs sharper criteria |
+
+Scaffold an open response when the intended structure is unclear. Require terminology only when it is part of the learning objective and published rubric; do not add naming requirements to suppress passing scores.
+
 ## Part 3: Compare against prior semesters
 
 > Here are prior versions of this exam: [PASTE OR ATTACH PRIOR EXAMS].
 > Compare the current version to all of them. Tell me: has overall difficulty drifted up or down? Which topics have gained or lost emphasis over time? Are there questions that repeat across versions (a problem if students share old exams)? Are there topics that appeared in past exams but dropped out, and was that intentional? Give me a short trend summary and anything I should correct.
+
+## After the exam
+
+Inspect actual item performance and student questions to see which predicted wording problems occurred. Record limitations and revise with instructor judgment.
 
 ## What to check before you trust it
 

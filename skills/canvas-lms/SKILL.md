@@ -44,6 +44,12 @@ The other skills in this toolkit are platform-neutral. Canvas is where many of t
 - After any grade entry, confirm it actually saved: the SpeedGrader counter increments and a checkmark appears, or the gradebook shows the value. Keep the column hidden or muted until you have reviewed the distribution.
 - Before any quiz write, confirm you are on the edit page (the show page has no CSRF token) and that you are operating on the right course and quiz IDs.
 
+## How this fits the rest of the toolkit
+
+The other skills are platform-neutral so any teacher can use them immediately. Several of them eventually have to land in a real LMS: grades from grading-assistant and exam-rebalance, pages from canvas-page-generator, raw submission HTML for ai-output-checker. This skill is what makes that landing reliable on Canvas. The equivalent for other platforms is documented in `../../guides/other-lms.md`; this skill is Canvas-specific because Canvas is where the most detailed lessons exist.
+
+This skill and its guide carry no course IDs, quiz IDs, or student data. Everything is a placeholder you fill in for your own instance. That keeps it shareable in the open repo and safe to adapt.
+
 ## The guardrail
 
 This skill moves grades and student-facing content, so the human gate is not optional. Grades stay hidden until you have read the distribution and said to post. Pages and announcements are previewed before students see them. The agent does the mechanical work; you approve what reaches a student. See [PRINCIPLES.md](../../PRINCIPLES.md).

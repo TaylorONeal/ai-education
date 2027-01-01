@@ -35,6 +35,22 @@ Do not use this skill to send messages to students, post grades, publish pages, 
 
 Complete syllabus draft plus verification checklist for dates, policies, grading math, and accessibility language.
 
+## Best workflow
+
+1. Run prof-brain if the course already exists. Read the brain first so the draft reuses real assignments, readings, policies, and exam patterns.
+2. Provide the official academic calendar or the exact term dates you want used.
+3. Provide required institutional language. If you do not have it, leave placeholders and verify later.
+4. Draft the syllabus.
+5. Run the checklist before sharing anything with students.
+
+## What it should not do
+
+Do not invent official policy text, disability accommodation language, academic integrity rules, contact hours, or institutional deadlines. Draft around placeholders, and let a human verify the official language. A syllabus is official once students receive it; the instructor verifies dates, policy language, grading math, and tone before it goes anywhere.
+
+## Handoff to schedule-generator
+
+The weekly outline is usually not detailed enough to build a course from. After the syllabus draft is approved, send the outline, term dates, meeting pattern, readings, assignments, quizzes, and exams to schedule-generator. That skill produces the detailed spreadsheet-style table.
+
 ## Prompt to run
 
 > You are running the Syllabus Creator skill for [COURSE]. Use only the materials I provide or the connected sources I confirm.

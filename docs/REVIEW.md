@@ -21,6 +21,10 @@ Reviewed 2026-09-10. Scope: all twelve skill entrypoints, supporting methods, in
 | Canvas hiding and manual policy conflated | Verify future posting policy and previously posted visibility separately |
 | Agent types collapsed into a vendor-specific ladder | Separate chat, installed, connected, browser, cloud, custom, and scheduled workflows |
 
+## Skill file roles (2026-12-31)
+
+Each skill's method now lives in one place. `SKILL.md` is the whole skill, including the method, examples, and edge cases that used to sit in a longer folder README. Each folder `README.md` is a short description that points back to `SKILL.md`, so the two files cannot drift into two versions of the same skill. Where older drafts of that material conflicted with the corrections above, the corrections won: no authorship detection from formatting, no numeric forecast without held-out validation, and no persona score spread treated as calibration.
+
 ## Validation approach
 
 Repository checks validate skill structure, voice, local Markdown links, portable references, generated prompt parity, downloads, and cookbook prompt text. Installer tests use temporary destinations, not the user's installed skills. They exercise preview, install, unchanged detection, updates and backup preservation, unknown skills, and symlink rejection.
