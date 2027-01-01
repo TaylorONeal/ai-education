@@ -24,7 +24,7 @@ Question-bank table with one row per answer option, answer key, feedback, and va
 
 ## The problem
 
-Writing a good question bank is slow, and AI makes it fast in the wrong way. Ask a model for "ten questions on this topic" and you get trivia: definitional recall with one obviously right answer and three throwaway distractors. That tests memory, not understanding, and it does not separate the student who gets it from the student who memorized a glossary. A good bank is scenario-based, has exactly one defensible answer, has distractors that are wrong for diagnosable reasons, is honestly difficulty-labeled, and imports cleanly into your LMS. This skill builds that.
+Writing a good question bank is slow, and AI makes it fast in the wrong way. Ask a model for "ten questions on this topic" and you get trivia: definitional recall with one obviously right answer and three throwaway distractors ("What is CPA") instead of a scenario that makes a student reason ("A campaign drove 340 conversions at $12 CPA on $2,050 spend..."). That tests memory, not understanding, and it does not separate the student who gets it from the student who memorized a glossary. A good bank is scenario-based, has exactly one defensible answer, has distractors that are wrong for diagnosable reasons, is honestly difficulty-labeled, and imports cleanly into your LMS. The real banks this skill is modeled on pose an A-level-versus-B-level analysis choice, or a "transform this weak statement" task, where the wrong options are the things students actually write. This skill builds that.
 
 ## What you need
 
@@ -34,6 +34,17 @@ Writing a good question bank is slow, and AI makes it fast in the wrong way. Ask
 - Your import format. The table below is an authoring format, not a universal LMS import format. Confirm the target LMS and quiz engine, then use its supported import format or verified API.
 
 You can paste your objectives and existing questions, or have a connected agent read them from the source: point it at your materials in Canvas or your LMS, or at the prof-brain knowledge base, and let it pull the objectives and any prior question banks itself. Wherever a prompt below says `[PASTE, or read from the brain]`, that is the option to skip the copy-paste. See `../../guides/canvas-lms.md` for Canvas and `../../guides/other-lms.md` for other platforms.
+
+## What makes a question discriminate
+
+A bank exists to separate students who understand from students who do not. Recall questions fail at that, because a glossary-memorizer answers them as well as an analyst. The questions that discriminate share a shape:
+
+- A concrete scenario with specific numbers, not an abstract definition.
+- One defensible answer and three plausible distractors, where each distractor is wrong for a reason you can name: a common misconception, a near-miss calculation, the right idea applied to the wrong metric. A distractor nobody would pick tests nothing.
+- An answer that does not telegraph itself. If the correct option is always the longest or the only one with a number, test-wise students score without knowing the material.
+- Difficulty that comes from the reasoning required, not from obscurity. A hard question asks for a multi-step inference or a subtle distinction, not a trivia fact nobody would remember.
+
+Generate from what you taught, not from the model's general knowledge of a topic. Point the skill at the prof-brain notes for the unit, so every question tests something that was actually in your readings, slides, and assignments, and the bank stays aligned to your objectives by construction.
 
 ## The bank format
 
@@ -76,7 +87,8 @@ The packs keep scenarios company-agnostic so they stay general. To make examples
 2. The distractors are plausible and diagnostic. A distractor no one would pick tests nothing. The best ones map to a specific misconception you can name.
 3. The numbers compute. Scenario math is exactly what a model gets confidently wrong. Verify any question that requires a calculation.
 4. No answer leakage. The correct option is not tell-tale longer or more precise, and no feedback field restates the answer in a way a student sees before answering.
-5. Difficulty is honest. Spot-check a few against the difficulty label, and validate the whole bank with the exam-rebalance skill's difficulty and persona checks before it counts.
+5. Check the spread of correct-answer letters so the bank is not accidentally "mostly B."
+6. Difficulty is honest. Spot-check a few against the difficulty label, and validate the whole bank with the exam-rebalance skill's difficulty and persona checks before it counts.
 
 ## The guardrail
 
