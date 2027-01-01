@@ -1,25 +1,11 @@
-# Exam readiness, in depth
+# Exam Readiness and Forecasting
 
-Read [SKILL.md](SKILL.md) for the workflow. The default deliverable is a topic-level readiness review, not a guessed exam grade.
+Reviews pre-exam coursework topic by topic to show where evidence is strong, where it is missing, and who may need support while there is still time to offer it. A numeric forecast is offered only when comparable historical outcomes support held-out validation.
 
-## Without historical outcomes
+Use it after enough coursework is graded and before the exam. The default deliverable is a readiness review, not a guessed exam grade.
 
-Use pseudonymous IDs and normalize only genuinely graded work with positive possible points. Preserve distinct statuses for missing, excused, ungraded, and inaccessible work. A missing record is not evidence of zero mastery. Report which objectives have evidence and which need a check-in or practice opportunity.
+## What's in this folder
 
-Suggested columns: student identifier, objective, evidence reference, observed result, missing coverage, proposed support, instructor review status. Do not infer personal traits from participation or submission timing.
+- `SKILL.md`: the readiness workflow, the prompt, what counts as evidence, how a forecast is validated when history exists, what to check, and the guardrail. Open this to run the skill.
 
-## With comparable historical outcomes
-
-Freeze a pre-exam cutoff. Split by cohort or time before fitting weights or choosing features. Keep all observations from a student together when necessary to avoid leakage. Fit on training data only, and compare the held-out error with a simple baseline, such as normalized coursework average. Record sample sizes, missingness, exclusions, scale, mean absolute error, and changes in the course or exam.
-
-Practice results may be useful evidence if their collection and scoring are comparable; completion marks do not demonstrate mastery. Test relevance rather than asserting that an assignment type always predicts or never predicts.
-
-A sensitivity range shows what changes under different assumptions. It is not a confidence or prediction interval. Report a prediction interval only with a defined method and held-out coverage. Small or changed cohorts can make numeric forecasts unsuitable; return the readiness review when validation does not support them.
-
-## Worked missing-data check
-
-[STUDENT_A] has a graded zero on [ASSIGNMENT_A], is excused from [ASSIGNMENT_B], and has an ungraded [ASSIGNMENT_C]. Keep the zero as observed performance, exclude the excused work from the applicable denominator, and report the ungraded work as unavailable. None of those states establishes future exam performance.
-
-## The guardrail
-
-Review each support recommendation. Keep identifiable records private, do not add forecasts to grades, and never use them to deny access or lower expectations. Platform access is covered in [the agent guide](../../guides/agents.md).
+For pulling gradebook history across terms, see `../../guides/canvas-lms.md`, `../../guides/other-lms.md`, and `../../guides/automation.md`.
